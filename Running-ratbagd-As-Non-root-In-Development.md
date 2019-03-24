@@ -30,7 +30,10 @@ It is generally a good idea to remove the `*.rules` file if it isn't needed anym
 ## Allowing to Own D-Bus Service
 1. Copy `org.freedesktop.ratbag1.conf` D-Bus policy file from the build directory to `/etc/dbus-1/system.d/`.
 2. Edit the file and replace `root` in `<policy user="root">` with the name of you user.
-After that you should be able to run `ratbagd` as a non-root user without getting _ratbagd error: Failed to start ratbagd: Permission denied_. You can also use `ratbagctl` to communite with a running instance of `ratbagd`.
+
+After that you should be able to run `ratbagd` as a non-root user without getting _ratbagd error: Failed to start ratbagd: Permission denied_. You can also use `ratbagctl` to communicate with a running instance of `ratbagd`.
+
+As for udev rules file you should remove the D-Bus policy file when it isn't needed anymore.
 
 # Notes
 1. This approach does not allow running `ratbagd.devel` nor `ratbagctl.devel` as a non-root user as they need a slightly different D-Bus policy file.
