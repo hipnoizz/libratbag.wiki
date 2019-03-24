@@ -8,6 +8,7 @@ TODO:
 - describe general device characteristic,
 - describe reset,
 - describe distance control unit,
+- describe additional report used by the original ratbag roccat driver,
 - describe additional features offered by the software.
 
 ## Introduction
