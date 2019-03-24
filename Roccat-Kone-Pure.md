@@ -83,45 +83,53 @@ Buttons order:
 
 Button actions:
 
-|Identifier|Parameter 1|Parameter 2|Action|
-|---|---|---|---|
-|0x01|||Primary mouse button (usually the left mouse button)|
-|0x02|||Secondary mouse button (usually the right mouse button|
-|0x03|||Tertiary mouse button (usually the middle mouse button|
-|0x04|||Double click|
-|0x05|Modifiers bitmask:<br>- bit 0 - no modifiers, can't be combined with other modifiers,<br>- bit 1 - Shift,<br>- bit 2 - Control,<br>- bit 3 - Alt,<br>- bit 4 - Windows||Key shortcut with optional modifiers|
-|0x06|||Disabled, i.e. the button will not generate any event/action|
-|0x07|||Browser history forward|
-|0x08|||Browser history backward|
-|0x09|||Scroll left|
-|0x0a|||Scroll right|
-|0x0d|||Scroll up|
-|0x0e|||Scroll down|
-|0x0f|||Quicklaunch, i.e. run a application. Information what application should be run is not stored on the device, i.e. is handled by the vendor software|
-|0x10|||Profile cycle, i.e. cycle through defined profiles|
-|0x11|||Next profile, i.e. switch to the next profile - from 1 to 2, from 3 to 4. Does not cycle from the last to the first.|
-|0x12|||Previous profile, i.e. switch to the previous profile - from 2 to 1, from 4 to 3. Does not cycle from the first to the last.|
-|0x14|||DPI cycle, i.e. cycle through DPIs defined for the current profile|
-|0x15|||Next DPI, i.e. switch to the next DPI. Does not cycle from that last to the first.|
-|0x16|||Previous DPI, i.e. switch to the previous DPI. Does not cycle from the first to the last.|
-|0x17|||Cycles through the mouse sensitivity settings.|
-|0x18|||Increases sensitivity.|
-|0x19|||Decreases sensitivity.|
-|0x1a|||Windows key|
-|0x1b|||Opens Roccat software that allows to configure the mice. Under Windows it is handled in the software, i.e. the Roccat daemon needs to be running in the background and opens the configuration software when detects that the button configured to this action was clicked.|
-|0x21|||Previous track in the configured music or video player. The player is configured separately in the Roccat software with a couple of options available like Windows Media Player, VLC or Winamp.|
-|0x22|||Next track in the configured music or video player.|
-|0x23|||Switches between play and pause in the configured music or video player.|
-|0x24|||Stops configured music or video player.|
-|0x25|||Mutes sound.|
-|0x26|||Increases sound volume.|
-|0x27|||Decreases sound volume.|
-|0x28|||Opens configured music or video player.|
-|0x30|||Executes assigned macro. (Describe how the macros work.|
-|0x31|||Starts the timer. Timers are configured in the software, i.e. one can create e.g. a 10 seconds timer and assign triggering this timer to a mouse button. Where the button is clicked the software looks what timer is assigned and then starts the timer wish some sound feedback on the timer start and expiration.|
-|0x32|||Stops the timer if started|
-|0x33|||Allows to switch to the first of the configured resolutions (DPI) which a mouse button is pressed. Releasing the button will go back to previously active DPI. This DPI switching is handled by the device itself. Note that the device seems to store and use the DPI value, not the DPI index, i.e. changing the configured resolution to some other DPI value later does not affect this temporary DPI triggered by the action.|
-|0x34|||Allows to switch to the second of the configured resolutions.|
-|0x35|||Allows to switch to the third of the configured resolutions.|
-|0x36|||Allows to switch to the third of the configured resolutions.|
-|0x37|||Allows to switch to the third of the configured resolutions.|
+|Identifier|Parameter 1|Parameter 2|Name|Description|
+|---|---|---|---|--|
+|0x01|||Click|Primary mouse button (usually the left mouse button)|
+|0x02|||Menu|Secondary mouse button (usually the right mouse button|
+|0x03|||Universal scrolling|Tertiary mouse button (usually the middle mouse button|
+|0x04|||Double click|Double click|
+|0x05|Modifiers bitmask:<br>- bit 1 - no modifiers, can't be combined with other modifiers,<br>- bit 2 - Shift,<br>- bit 3 - Control,<br>- bit 4 - Alt,<br>- bit 5 - Windows|Key code. (What are the codes?)|Assign a shortcut|Key shortcut with optional modifiers|
+|0x06|||Disabled|Disabled, i.e. the button will not generate any event/action|
+|0x07|||IE Forward|Browser history forward|
+|0x08|||IE Backward|Browser history backward|
+|0x09|||Tilt Left|Scroll left|
+|0x0a|||Tilt Right|Scroll right|
+|0x0d|||Scroll Up|Scroll up|
+|0x0e|||Scroll Down|Scroll down|
+|0x0f|||Quicklaunch|Run the selected application. Information what application should be run is not stored on the device, i.e. is handled by the vendor software|
+|0x10|||Profile Cycle|Cycle through defined profiles.|
+|0x11|||Profile Up|Next profile, i.e. switch to the next profile - from 1 to 2, from 3 to 4. Does not cycle from the last to the first.|
+|0x12|||Profile Down|Previous profile, i.e. switch to the previous profile - from 2 to 1, from 4 to 3. Does not cycle from the first to the last.|
+|0x14|||DPI Cycle|DPI cycle, i.e. cycle through DPIs defined for the current profile|
+|0x15|||DPI Up|Next DPI, i.e. switch to the next DPI. Does not cycle from that last to the first.|
+|0x16|||DPI Down|Previous DPI, i.e. switch to the previous DPI. Does not cycle from the first to the last.|
+|0x17|||Sensitivity Cycle|Cycles through the mouse sensitivity settings.|
+|0x18|||Sensitivity Up|Increases sensitivity.|
+|0x19|||Sensitivity Down|Decreases sensitivity.|
+|0x1a|||Windows key|Windows key|
+|0x1b|||Open Driver|Opens Roccat software that allows to configure the mice. Under Windows it is handled in the software, i.e. the Roccat daemon needs to be running in the background and opens the configuration software when detects that the button configured to this action was clicked.|
+|0x21|||Previous Trakck|Plays the previous track in the configured music or video player. The player is configured separately in the Roccat software with a couple of options available like Windows Media Player, VLC or Winamp.|
+|0x22|||Next Track|Plays the next track in the configured music or video player.|
+|0x23|||Play/Pause|Switches between play and pause in the configured music or video player.|
+|0x24|||Stop|Stops configured music or video player.|
+|0x25|||Windows Mute|Mutes sound.|
+|0x26|||Windows Volume Up|Increases sound volume.|
+|0x27|||Windows Volume Down|Decreases sound volume.|
+|0x28|||Open Player|Opens configured music or video player.|
+|0x30|||Macro|Executes assigned macro. (Describe how the macros work.|
+|0x31|||Assign Timer|Starts the timer. Timers are configured in the software, i.e. one can create e.g. a 10 seconds timer and assign triggering this timer to a mouse button. Where the button is clicked the software looks what timer is assigned and then starts the timer wish some sound feedback on the timer start and expiration.|
+|0x32|||Stop Timer|Stops the timer if started|
+|0x33|||Easy Aim _<X>_ DPI|Allows to switch to the first of the configured resolutions (DPI) which a mouse button is pressed. Releasing the button will go back to previously active DPI. This DPI switching is handled by the device itself. Note that the device seems to store and use the DPI value, not the DPI index, i.e. changing the configured resolution to some other DPI value later does not affect this temporary DPI triggered by the action. This action can be assigned to buttons 3-9.|
+|0x34|||Easy Aim _<X>_ DPI|Allows to switch to the second of the configured resolutions.|
+|0x35|||Easy Aim _<X>_ DPI|Allows to switch to the third of the configured resolutions.|
+|0x36|||Easy Aim _<X>_ DPI|Allows to switch to the third of the configured resolutions.|
+|0x37|||Easy Aim _<X>_ DPI|Allows to switch to the third of the configured resolutions.|
+|0x41|||Easy Shift[+] Kone Pure Optical|Activates the second mode, i.e. activates secondary mappings for other buttons when a button with this action assigned is pressed. This action can be only assigned to the buttons 4 and 5.|
+|0x42|||Easy-Wheel Sensitivity|Allows to switch the sensitivity up and down using the mouse wheel when a button with this action assigned is pressed. This action can be only assigned to the buttons 4 and 5.|
+|0x43|||Easy-Wheel Profile|Allows to switch the profile up and down using the mouse wheel when a button with this action assigned is pressed. This action can be only assigned to the buttons 4 and 5.|
+|0x44|||Easy-Wheel DPI|Allows to switch the resolution up and down using the mouse wheel when a button with this action assigned is pressed. This action can be only assigned to the buttons 4 and 5.|
+|0x45|||Easy-Wheel Volume|Allows to switch the sound volume up and down using the mouse wheel when a button this action assigned is pressed. This action can be only assigned to the buttons 4 and 5.|
+|0x46|||Easy-Wheel Alt-Tab|Seems to generate Alt-Tab sequence or similar that allows to switch between open applications using the mouse wheel when a button with this action assigned is pressed. This action can be only assigned to the buttons 4 and 5.|
+|0x47|||Easy-Wheel Aero Flip 3D|Seems to generate Alt-Tab sequence or similar that allows to switch between open applications using the mouse wheel when a button with this action assigned is pressed. This action can be only assigned to the buttons 4 and 5.|
+|0x53|||Easy Shift[+] all devices|Unknown. This action can be only assigned to the buttons 4 and 5.|
