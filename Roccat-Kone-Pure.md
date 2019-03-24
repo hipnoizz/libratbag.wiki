@@ -93,8 +93,8 @@ Button actions:
 |0x06|||Disabled, i.e. the button will not generate any event/action|
 |0x07|||Browser history forward|
 |0x08|||Browser history backward|
-|0x09|||Tilt left (what does it mean?)|
-|0x0a|||Tilt right (what does it mean?|
+|0x09|||Scroll left|
+|0x0a|||Scroll right|
 |0x0d|||Scroll up|
 |0x0e|||Scroll down|
 |0x0f|||Quicklaunch, i.e. run a application. Information what application should be run is not stored on the device, i.e. is handled by the vendor software|
@@ -104,9 +104,24 @@ Button actions:
 |0x14|||DPI cycle, i.e. cycle through DPIs defined for the current profile|
 |0x15|||Next DPI, i.e. switch to the next DPI. Does not cycle from that last to the first.|
 |0x16|||Previous DPI, i.e. switch to the previous DPI. Does not cycle from the first to the last.|
-|0x17|||???|
-|0x18|||???|
-|0x19|||???|
+|0x17|||Cycles through the mouse sensitivity settings.|
+|0x18|||Increases sensitivity.|
+|0x19|||Decreases sensitivity.|
 |0x1a|||Windows key|
-|0x1b|||Open driver (what does it mean?)|
-|0x21|||Previous track in configured music player
+|0x1b|||Opens Roccat software that allows to configure the mice. Under Windows it is handled in the software, i.e. the Roccat daemon needs to be running in the background and opens the configuration software when detects that the button configured to this action was clicked.|
+|0x21|||Previous track in the configured music or video player. The player is configured separately in the Roccat software with a couple of options available like Windows Media Player, VLC or Winamp.|
+|0x22|||Next track in the configured music or video player.|
+|0x23|||Switches between play and pause in the configured music or video player.|
+|0x24|||Stops configured music or video player.|
+|0x25|||Mutes sound.|
+|0x26|||Increases sound volume.|
+|0x27|||Decreases sound volume.|
+|0x28|||Opens configured music or video player.|
+|0x30|||Executes assigned macro. (Describe how the macros work.|
+|0x31|||Starts the timer. Timers are configured in the software, i.e. one can create e.g. a 10 seconds timer and assign triggering this timer to a mouse button. Where the button is clicked the software looks what timer is assigned and then starts the timer wish some sound feedback on the timer start and expiration.|
+|0x32|||Stops the timer if started|
+|0x33|||Allows to switch to the first of the configured resolutions (DPI) which a mouse button is pressed. Releasing the button will go back to previously active DPI. This DPI switching is handled by the device itself. Note that the device seems to store and use the DPI value, not the DPI index, i.e. changing the configured resolution to some other DPI value later does not affect this temporary DPI triggered by the action.|
+|0x34|||Allows to switch to the second of the configured resolutions.|
+|0x35|||Allows to switch to the third of the configured resolutions.|
+|0x36|||Allows to switch to the third of the configured resolutions.|
+|0x37|||Allows to switch to the third of the configured resolutions.|
