@@ -1,5 +1,15 @@
 # Roccat Kone Pure
 
+TODO:
+- clean up,
+- describe macros,
+- describe key code for shortcut action,
+- describe which actions needs support form the software,
+- describe general device characteristic,
+- describe reset,
+- describe distance control unit,
+- describe additional features offered by the software.
+
 ## Introduction
 This document describes the protocol for communicating with Roccat Kone Pure. The data was collected for Roccat Kone Pure Optical Black Edition (https://en.roccat.org/Support/Product/Kone-Pure-Optical-Black-White-Edition) and other Roccat Kone Pure mice may have different protocols.
 
@@ -37,7 +47,7 @@ Data was collected using the driver version 1.07 and the firmware version 1.0
 |16|DPI #3 for the X axis||
 |17|DPI #4 for the X axis||
 |18|DPI #5 for the X axis||
-|19|A bitfield that controls if angle snapping and sensor alignment are enabled. (Which bit is which?)|0x00 - 0x03|
+|19|A bitfield that controls if angle snapping and sensor alignment are enabled:<br>- bit 1 - angle snapping,<br>- bit 2 - sensor alignment.|0x00 - 0x03|
 |20|Polling rate.|0x00 (125 HZ), 0x01 (250 HZ), 0x02 (500 Hz), 0x03 (1000 Hz)|
 |21|???||
 |22|Defines if one of predefined colours are used or is it a custom color.|0x00 - predefined colour, 0x01 - custom colour|
@@ -46,8 +56,8 @@ Data was collected using the driver version 1.07 and the firmware version 1.0
 |25|???||
 |26|For predefined colours defines which colour is used.|0x00 - 0x0f for predefined colours, 0xff for custom colour|
 |27|Red value for a colour. Note that the value is passed for predefined colours as well.|0 - 255|
-|28|Red value for a colour. Note that the value is passed for predefined colours as well.|0 - 255|
-|29|Red value for a colour. Note that the value is passed for predefined colours as well.|0 - 255|
+|28|Blue value for a colour. Note that the value is passed for predefined colours as well.|0 - 255|
+|29|Green value for a colour. Note that the value is passed for predefined colours as well.|0 - 255|
 |30|Angle snapping.|0x01 (1) - 0x06 (6)|
 |31|Sensor alignment.| 0x00 (-30) - 0x3c (30)|
 
