@@ -1,5 +1,10 @@
 # Roccat Kone Pure
 
+## Introduction
+This document describes the protocol for communicating with Roccat Kone Pure. The data was collected for Roccat Kone Pure Optical Black Edition (https://en.roccat.org/Support/Product/Kone-Pure-Optical-Black-White-Edition) and other Roccat Kone Pure mice may have different protocols.
+
+Data was collected using the driver version 1.07 and the firmware version 1.0
+
 ## Protocol
 
 ### Profile
@@ -52,7 +57,7 @@
 |1||0x07|
 |2||0x3b|
 |3|???||
-|4-57|3 bytes per each button (9 buttons total, 2 modes), describes what action is mapped to the button. The first byte is an action identifier, the second and the third bytes contain action parameters, if the action needs them.||
+|4-57|3 bytes per each button (9 physical buttons, 2 modes), describes what action is mapped to the button. The first byte is an action identifier, the second and the third bytes contain action parameters, if the action needs them.||
 |58|(CRC?)||
 |59|???||
 
@@ -71,7 +76,37 @@ Buttons order:
 - middle (second mode),
 - side further (second mode),
 - side nearer (second mode),
-- scroll up (second mode),
+- scroll up (second mode),Value
 - scroll down (second mode),
 - DPI up (second mode),
 - DPI down (second mode).
+
+Button actions:
+
+|Identifier|Parameter 1|Parameter 2|Action|
+|---|---|---|---|
+|0x01|||Primary mouse button (usually the left mouse button)|
+|0x02|||Secondary mouse button (usually the right mouse button|
+|0x03|||Tertiary mouse button (usually the middle mouse button|
+|0x04|||Double click|
+|0x05|Modifiers bitmask:<br>- bit 0 - no modifiers, can't be combined with other modifiers,<br>- bit 1 - Shift,<br>- bit 2 - Control,<br>- bit 3 - Alt,<br>- bit 4 - Windows||Key shortcut with optional modifiers|
+|0x06|||Disabled, i.e. the button will not generate any event/action|
+|0x07|||Browser history forward|
+|0x08|||Browser history backward|
+|0x09|||Tilt left (what does it mean?)|
+|0x0a|||Tilt right (what does it mean?|
+|0x0d|||Scroll up|
+|0x0e|||Scroll down|
+|0x0f|||Quicklaunch, i.e. run a application. Information what application should be run is not stored on the device, i.e. is handled by the vendor software|
+|0x10|||Profile cycle, i.e. cycle through defined profiles|
+|0x11|||Next profile, i.e. switch to the next profile - from 1 to 2, from 3 to 4. Does not cycle from the last to the first.|
+|0x12|||Previous profile, i.e. switch to the previous profile - from 2 to 1, from 4 to 3. Does not cycle from the first to the last.|
+|0x14|||DPI cycle, i.e. cycle through DPIs defined for the current profile|
+|0x15|||Next DPI, i.e. switch to the next DPI. Does not cycle from that last to the first.|
+|0x16|||Previous DPI, i.e. switch to the previous DPI. Does not cycle from the first to the last.|
+|0x17|||???|
+|0x18|||???|
+|0x19|||???|
+|0x1a|||Windows key|
+|0x1b|||Open driver (what does it mean?)|
+|0x21|||Previous track in configured music player
